@@ -304,10 +304,7 @@
   (#has-ancestor? @variable constant_indexed_range))
 
 ((simple_identifier) @variable.parameter
-  (#has-ancestor? @variable constant_range))
-
-((simple_identifier) @variable.parameter
-  (#has-ancestor? @variable constant_expression))
+  (#has-ancestor? @variable.parameter constant_range))
 
 (tf_port_item
   (simple_identifier) @variable)
