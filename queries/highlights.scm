@@ -76,6 +76,7 @@
   "initial"
   "string"
   "with"
+  "local"
   (unique_priority)
   (bins_keyword)
   (always_keyword)
