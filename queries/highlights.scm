@@ -582,11 +582,12 @@ c_name: (c_identifier) @function
 
 ; type def
 (class_type
+  .
   (simple_identifier) @type)
 
 (class_type
   (simple_identifier)
-  (simple_identifier) @type)
+  (simple_identifier) @variable.member)
 
 (method_call
   (primary
