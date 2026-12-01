@@ -582,12 +582,19 @@ c_name: (c_identifier) @function
 
 ; type def
 (class_type
-  .
   (simple_identifier) @type)
 
 (class_type
   (simple_identifier)
-  (simple_identifier) @variable.member)
+  (simple_identifier) @type)
+
+; scoped receiver: last identifier of abc::e / abc::e::x before .method is a member,
+; not a type — overrides @type (priority 105) only in method_call position
+(method_call
+  (class_type
+    "::"
+    (simple_identifier) @variable.member .)
+  (#set! priority 105))
 
 (method_call
   (primary
