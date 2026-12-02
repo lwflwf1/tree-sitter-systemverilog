@@ -687,7 +687,9 @@ c_name: (c_identifier) @function
   (primary
     (hierarchical_identifier
       (simple_identifier) @constructor
-      (simple_identifier))))
+      (simple_identifier)))
+  (method_call_body
+    name: (_)))
 
 (string_literal
   (quoted_string) @string)
