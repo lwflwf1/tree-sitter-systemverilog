@@ -182,6 +182,7 @@
   ".*"
   (unary_operator)
   (inc_or_dec_operator)
+  (assignment_operator)
   (queue_dimension)
 ] @operator
 
