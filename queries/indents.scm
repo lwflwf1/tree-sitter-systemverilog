@@ -19,6 +19,8 @@
   (sequence_declaration)
   (covergroup_declaration)
   (cover_point)
+  (cover_cross)
+  (cross_body)
   (clocking_declaration)
   (specify_block)
   (generate_region)
@@ -33,8 +35,26 @@
   (case_item)
   (randcase_statement)
   (randcase_item)
+  (randsequence_statement)
+  (rs_code_block)
   (class_constructor_declaration)
+  (config_declaration)
+  (udp_declaration)
   (data_type)
+  ; extra (...)-owning expressions, valid because '(' ')' may be optional:
+  (mintypmax_expression)
+  (class_new)
+  (named_port_connection)
+  (named_parameter_assignment)
+  ; extra {} blocks not covered above:
+  (uniqueness_constraint)
+  (expression_or_dist)
+  (pattern)
+  (inside_expression)
+  (assignment_pattern_variable_lvalue)
+  (assignment_pattern_net_lvalue)
+  (variable_lvalue)
+  (net_lvalue)
 ] @indent.begin
 
 ; Multi-line brace groups (concatenations / assignment patterns / streams).
@@ -76,6 +96,8 @@
 (task_body_declaration ")" @indent.branch @indent.end)
 (property_declaration ")" @indent.branch @indent.end)
 (sequence_declaration ")" @indent.branch @indent.end)
+; named_parameter_assignment '(' ')' are mandatory; named_port_connection's are not.
+(named_parameter_assignment ")" @indent.branch @indent.end)
 
 ; begin/end directly inside task/function/fork bodies.
 (task_body_declaration
@@ -114,6 +136,9 @@
   "endclocking"
   "endspecify"
   "endgenerate"
+  "endconfig"
+  "endprimitive"
+  "endtable"
   "else"
   "}"
   "join"
