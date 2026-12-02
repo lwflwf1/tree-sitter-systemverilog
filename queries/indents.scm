@@ -10,6 +10,8 @@
   (program_declaration)
   (package_declaration)
   (constraint_declaration)
+  (constraint_block)
+  (constraint_set)
   (function_declaration)
   (task_declaration)
   (modport_declaration)
