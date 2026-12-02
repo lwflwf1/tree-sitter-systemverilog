@@ -514,6 +514,11 @@ port_name: (simple_identifier) @variable
   (hierarchical_identifier
     (simple_identifier) @function.call .))
 
+; no-paren scoped call: pkg::task;
+(tf_call
+  (package_scope)
+  (simple_identifier) @function.call .)
+
 ; std::randomize / std::...
 (subroutine_call
   "std" @module.builtin)
@@ -589,11 +594,35 @@ c_name: (c_identifier) @function
   (simple_identifier) @type)
 
 ; scoped receiver: last identifier of abc::e / abc::e::x before .method is a member,
-; not a type — overrides @type (priority 105) only in method_call position
+; not a type — overrides @type (priority 105) only for instance access ('.'); after
+; "::" it is a static call, where it stays a type (abc::e::test())
 (method_call
   (class_type
     "::"
     (simple_identifier) @variable.member .)
+  "."
+  (#set! priority 105))
+
+; scoped call receiver: abc::e() — abc is the package/class scope, not a variable
+(method_call
+  (primary
+    (hierarchical_identifier
+      (simple_identifier) @type))
+  "::"
+  (method_call_body)
+  (#set! priority 105))
+
+; same, when error recovery parsed the abc::e receiver as a no-paren call
+(method_call
+  (primary
+    (function_subroutine_call
+      (subroutine_call
+        (tf_call
+          (package_scope
+            (simple_identifier) @type)
+          (simple_identifier) @type))))
+  "::"
+  (method_call_body)
   (#set! priority 105))
 
 (method_call
@@ -630,6 +659,18 @@ c_name: (c_identifier) @function
 
 (package_scope
   (simple_identifier) @constructor)
+
+; error recovery: a declaration written after statements (invalid SV) parses as
+; tf_call + ERROR; colour it like the declaration it was meant to be
+(subroutine_call_statement
+  (subroutine_call
+    (tf_call
+      (package_scope
+        (simple_identifier) @type)
+      (simple_identifier) @type))
+  (ERROR
+    (simple_identifier) @variable)
+  (#set! priority 105))
 
 (data_declaration
   (type_declaration
