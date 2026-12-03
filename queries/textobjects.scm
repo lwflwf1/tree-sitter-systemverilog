@@ -19,23 +19,60 @@
   "class"
   (_)+
   ";"
-  _+ @class.inner
+  (_)+ @class.inner
   "endclass")
 
 (module_declaration
-  . _+ @class.inner . "endmodule")
+  .
+  [
+    (module_ansi_header)
+    (module_nonansi_header)
+  ]
+  (_)+ @class.inner
+  .
+  "endmodule")
 
 (interface_declaration
-  . _+ @class.inner . "endinterface")
+  .
+  [
+    (interface_ansi_header)
+    (interface_nonansi_header)
+  ]
+  (_)+ @class.inner
+  .
+  "endinterface")
 
 (program_declaration
-  . _+ @class.inner . "endprogram")
+  .
+  [
+    (program_ansi_header)
+    (program_nonansi_header)
+  ]
+  (_)+ @class.inner
+  .
+  "endprogram")
 
 (package_declaration
-  . _+ @class.inner . "endpackage")
+  .
+  "package"
+  (lifetime)?
+  (simple_identifier)
+  .
+  ";"
+  (_)+ @class.inner
+  .
+  "endpackage")
 
 (checker_declaration
-  . _+ @class.inner . "endchecker")
+  .
+  "checker"
+  (simple_identifier)
+  ("(" (checker_port_list) ")")?
+  .
+  ";"
+  (_)+ @class.inner
+  .
+  "endchecker")
 
 ; --- function/task without explicit port list (empty parens) ---
 (task_declaration
@@ -46,7 +83,7 @@
     .
     ";"
     .
-    _+ @function.inner
+    (_)+ @function.inner
     .
     "endtask")) @function.outer
 
@@ -58,7 +95,7 @@
     .
     ";"
     .
-    _+ @function.inner
+    (_)+ @function.inner
     .
     "endfunction")) @function.outer 
 
@@ -73,8 +110,8 @@
       (statement_item
         (seq_block
           "begin"
-          .
-          _+ @conditional.inner
+          (block_item_declaration)* @conditional.inner
+          (statement_or_null)* @conditional.inner
           .
           "end")))))
 
@@ -169,7 +206,7 @@
   (function_body_declaration
     (tf_port_list)
     .
-    _+ @function.inner
+    (_)+ @function.inner
     .
     "endfunction")) @function.outer
 
@@ -177,7 +214,7 @@
   (task_body_declaration
     (tf_port_list)
     .
-    _+ @function.inner
+    (_)+ @function.inner
     .
     "endtask")) @function.outer
 
@@ -188,9 +225,8 @@
 
 (seq_block
   "begin"
-  (simple_identifier)?
-  .
-  _+ @block.inner
+  (block_item_declaration)* @block.inner
+  (statement_or_null)* @block.inner
   .
   "end")
 
@@ -198,7 +234,7 @@
   "begin"
   (simple_identifier)?
   .
-  _+ @block.inner
+  (_)+ @block.inner
   .
   "end")
 
