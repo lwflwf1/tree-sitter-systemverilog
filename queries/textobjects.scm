@@ -53,6 +53,7 @@
   "endprogram")
 
 (package_declaration
+  (attribute_instance)*
   .
   "package"
   (lifetime)?
@@ -189,7 +190,7 @@
 
 (property_declaration
   "property" . (_)+ ";"
-  . _+ @property.inner
+  . (_)+ @property.inner
   . "endproperty")
 
 ; --- block (fork/join) ---
